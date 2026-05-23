@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Khryss Lorreine Guerrero | Freelance Portfolio + Live Demos</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 10% 30%, #0a0f2a, #030617);
+      color: #eef5ff;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    .glow-bg::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 50% 40%, rgba(0, 100, 255, 0.08), transparent 70%);
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 1.2rem 2rem;
+      backdrop-filter: blur(12px);
+      background: rgba(5, 15, 35, 0.65);
+      border-bottom: 1px solid rgba(0, 180, 255, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: #d9ecff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.25s;
+      font-size: 1rem;
+    }
+
+    nav a:hover {
+      color: #3bc9ff;
+      text-shadow: 0 0 6px #00a6ff;
+      transform: translateY(-2px);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 4rem;
+      scroll-margin-top: 5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      border-left: 5px solid #2b9eff;
+      padding-left: 1.2rem;
+      background: linear-gradient(135deg, #ffffff, #9acdff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 1rem 0 2rem;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #ffffff, #6bc8ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-tag {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #9ad7ff;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      max-width: 550px;
+      margin: 1.2rem 0 1.8rem;
+      color: #cfecff;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(95deg, #1e6ef0, #0a4bc2);
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(0, 120, 255, 0.3);
+      transition: 0.25s;
+    }
+
+    .btn:hover {
+      background: linear-gradient(95deg, #3484ff, #1e62d4);
+      transform: scale(1.02);
+      box-shadow: 0 0 12px #2d9eff;
+    }
+
+    .hero-avatar img {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(80, 180, 255, 0.7);
+      box-shadow: 0 0 30px rgba(0, 160, 255, 0.5);
+    }
+
+    .about-text {
+      background: rgba(15, 30, 55, 0.5);
+      backdrop-filter: blur(4px);
+      padding: 1.8rem;
+      border-radius: 28px;
+      border: 1px solid rgba(66, 167, 255, 0.3);
+      line-height: 1.6;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: rgba(12, 25, 48, 0.7);
+      backdrop-filter: blur(5px);
+      border-radius: 28px;
+      padding: 1.8rem;
+      transition: 0.25s ease;
+      border: 1px solid rgba(45, 156, 255, 0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #2d9eff;
+      background: rgba(18, 38, 70, 0.8);
+    }
+
+    .card i {
+      font-size: 2.3rem;
+      color: #5bbdff;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .card p {
+      color: #cde5ff;
+      font-size: 0.95rem;
+    }
+
+    .project-btn {
+      display: inline-block;
+      margin-top: 1.2rem;
+      color: #a3d2ff;
+      font-weight: 600;
+      border-bottom: 1px dashed #3c9eff;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .project-btn:hover {
+      color: white;
+      text-shadow: 0 0 4px #3c9eff;
+    }
+
+    .skills-badge {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .skill-item {
+      background: linear-gradient(125deg, #10233f, #07192e);
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 500;
+      border: 1px solid #1f68c0;
+    }
+
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: rgba(7, 18, 38, 0.5);
+      backdrop-filter: blur(8px);
+      border-radius: 32px;
+      padding: 2rem;
+      border: 1px solid #266dbf;
+    }
+
+    .contact-info {
+      flex: 1;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    .contact-detail i {
+      width: 32px;
+      font-size: 1.5rem;
+      color: #4cacff;
+    }
+
+    .social-links a {
+      color: #cae4ff;
+      font-size: 1.6rem;
+      margin-right: 1.2rem;
+      transition: 0.2s;
+      display: inline-block;
+    }
+
+    .social-links a:hover {
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(50, 130, 200, 0.4);
+      font-size: 0.85rem;
+      color: #9cb9dc;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(3, 10, 28, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0.2s, opacity 0.2s;
+    }
+
+    .modal-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal-container {
+      background: linear-gradient(145deg, #0b1a33, #051026);
+      border-radius: 36px;
+      width: 90%;
+      max-width: 800px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border: 1px solid #2d7bcb;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 20px rgba(0,160,255,0.3);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 1.8rem;
+      border-bottom: 1px solid #1f5090;
+      background: rgba(0, 30, 60, 0.5);
+      border-radius: 36px 36px 0 0;
+    }
+
+    .modal-header h3 {
+      font-size: 1.5rem;
+      color: #b4e0ff;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: #9bc2ff;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 1.8rem;
+    }
+
+    .demo-widget {
+      background: #0f1e32;
+      border-radius: 24px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .demo-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #8bcbff;
+    }
+
+    .rps-choices {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .rps-btn {
+      background: #1f3a5f;
+      border: none;
+      font-size: 3rem;
+      padding: 1rem;
+      border-radius: 60px;
+      cursor: pointer;
+      width: 90px;
+      height: 90px;
+    }
+
+    .scoreboard {
+      display: flex;
+      justify-content: space-between;
+      background: #07152a;
+      border-radius: 40px;
+      padding: 0.8rem;
+      margin: 1rem 0;
+    }
+
+    .quote-text {
+      background: #0a1a2e;
+      padding: 1rem;
+      border-radius: 20px;
+      font-family: monospace;
+      font-size: 1.1rem;
+      margin: 1rem 0;
+    }
+
+    .typing-input {
+      width: 100%;
+      padding: 0.8rem;
+      background: #0f233d;
+      border: 1px solid #2d7bcb;
+      border-radius: 24px;
+      color: white;
+      font-size: 1rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 1rem;
+      justify-content: space-between;
+      margin-top: 1rem;
+    }
+
+    button.small-btn {
+      background: #1e6ac0;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      border: none;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button.small-btn:hover {
+      background: #3484ff;
+    }
+
+    .quiz-option {
+      background: #11243e;
+      padding: 0.8rem;
+      margin: 0.6rem 0;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid #2d6a9f;
+    }
+
+    .quiz-option:hover {
+      background: #1e4980;
+      transform: translateX(5px);
+    }
+
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 0.8rem;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .correct-feedback {
+      background: #0f4a2e;
+      border-left: 5px solid #2ecc71;
+    }
+
+    .wrong-feedback {
+      background: #5e2a2a;
+      border-left: 5px solid #e74c3c;
+    }
+
+    @media (max-width: 760px) {
+      nav { gap: 1rem; }
+      .hero-content h1 { font-size: 2.2rem; }
+      .rps-btn { width: 70px; height: 70px; font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="container">
+    <section id="home">
+      <div class="hero">
+        <div class="hero-content">
+          <h1>Khryss Lorreine Guerrero</h1>
+          <div class="hero-tag">✦ Beginner Web Developer & Freelance Creator ✦</div>
+          <p class="hero-desc">
+            Turning ideas into simple, professional digital solutions. 
+            I craft responsive websites, clean interfaces, and reliable virtual assistance — 
+            perfect for small businesses and creators.
+          </p>
+          <a href="#contact" class="btn">Let's work together →</a>
+        </div>
+        <div class="hero-avatar">
+          <img src="mine.jpg" alt="Khryss Guerrero avatar">
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>📌 About Me</h2>
+      <div class="about-text">
+        <p>✨ I'm Khryss Lorreine Guerrero, a passionate beginner freelancer stepping into the world of web development and digital assistance. I love creating simple yet elegant designs that are easy to navigate and visually appealing. My strengths include HTML, CSS, Canva, WordPress basics, and helping clients shine online. I'm eager to support your projects — whether it's building a portfolio site, updating content, or designing social media graphics. Let's bring your vision to life with a personal touch! 🌱</p>
+        <p style="margin-top: 1rem;">🌟 I believe that great design doesn't have to be complicated. With a focus on responsiveness and user experience, I deliver clean work that makes an impact. Based online, I'm ready to collaborate globally.</p>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2>⚙️ My Services</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <i class="fas fa-code"></i>
+          <h3>Web Design & Dev</h3>
+          <p>Simple, responsive HTML/CSS websites. Perfect for freelancers, portfolios, and small biz landing pages.</p>
+        </div>
+        <div class="card">
+          <i class="fab fa-wordpress"></i>
+          <h3>WordPress Content Update</h3>
+          <p>Update text, images, blog posts, or simple page edits. Reliable maintenance for your WordPress site.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-palette"></i>
+          <h3>Canva Graphics</h3>
+          <p>Social media posts, banners, resumes, and presentation graphics — tailored to your brand.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-tasks"></i>
+          <h3>Virtual Assistance</h3>
+          <p>Email management, scheduling, data organization, and light research. Helping you focus on what matters most.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>🧰 Skills & Tools</h2>
+      <div class="skills-badge">
+        <span class="skill-item">HTML5</span>
+        <span class="skill-item">CSS3</span>
+        <span class="skill-item">Canva Pro Basics</span>
+        <span class="skill-item">WordPress</span>
+        <span class="skill-item">Google Workspace</span>
+        <span class="skill-item">Microsoft Office</span>
+        <span class="skill-item">Basic JavaScript</span>
+        <span class="skill-item">Email Management</span>
+        <span class="skill-item">Responsive Design</span>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>📁 Interactive Live Demos</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <i class="fas fa-hand-fist"></i>
+          <h3>✊ Rock Paper Scissors</h3>
+          <p>Classic game against the computer. Track your wins, losses, and ties.</p>
+          <button class="project-btn" data-demo="rpsDemo">🎮 Play Now →</button>
+        </div>
+        <div class="card">
+          <i class="fas fa-random"></i>
+          <h3>🎲 Randomizer Quiz</h3>
+          <p>Random questions from Science, History, Tech & Pop Culture! No repeats, fresh sets every time.</p>
+          <button class="project-btn" data-demo="quizDemo">🧠 Take Randomized Quiz →</button>
+        </div>
+        <div class="card">
+          <i class="fas fa-keyboard"></i>
+          <h3>⚡ Typing Speed Tester</h3>
+          <p>Test your WPM. Type a given quote accurately and see your real-time score.</p>
+          <button class="project-btn" data-demo="typingDemo">⌨️ Start Test →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>📬 Let's Connect</h2>
+      <div class="contact-flex">
+        <div class="contact-info">
+          <div class="contact-detail">
+            <i class="fas fa-envelope"></i>
+            <span>klbguerrero@nemsu.edu.ph</span>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-phone-alt"></i>
+            <span>+63 9309510434</span>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Surigao Del Sur, Philippines (Remote)</span>
+          </div>
+          <div class="social-links">
+            <a href="https://www.facebook.com/chrysieslorenthea" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.linkedin.com/in/khrysb-lorreinne-b-guerrero-788103411/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/klbguerrero-sketch" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+          </div>
+          <p style="margin-top: 1rem;">📌 Open for collabs & freelance opportunities!</p>
+        </div>
+        <div style="flex:1">
+          <p><i class="fas fa-hourglass-half"></i> Response time: within 24h</p>
+          <p style="margin-top: 0.5rem;"><i class="fas fa-check-circle"></i> Let's build your online presence with care.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    © 2026 Khryss Lorreine Guerrero. All Rights Reserved. — Built with 💙 & glowing code.
+  </footer>
+
+  <div id="demoModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="modalTitle">Live Demo</h3>
+        <button class="close-modal" id="closeModalBtn">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('demoModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeBtn = document.getElementById('closeModalBtn');
+
+    function closeModal() { modal.classList.remove('active'); }
+    function openModal(title, contentHTML) {
+      modalTitle.innerText = title;
+      modalBody.innerHTML = contentHTML;
+      modal.classList.add('active');
+      attachDemoEvents();
+    }
+
+    function attachDemoEvents() {
+      // Rock Paper Scissors
+      if (document.getElementById('rpsRock')) {
+        let userScore = 0, compScore = 0, ties = 0;
+        const userScoreSpan = document.getElementById('userScore');
+        const compScoreSpan = document.getElementById('compScore');
+        const tiesSpan = document.getElementById('tiesCount');
+        const resultText = document.getElementById('rpsResult');
+        const choices = ['rock', 'paper', 'scissors'];
+        const emojiMap = { rock: '✊', paper: '✋', scissors: '✌️' };
+
+        function getCompChoice() { return choices[Math.floor(Math.random() * 3)]; }
+        function determineWinner(user, comp) {
+          if (user === comp) return 'tie';
+          if ((user === 'rock' && comp === 'scissors') || (user === 'paper' && comp === 'rock') || (user === 'scissors' && comp === 'paper')) return 'user';
+          return 'comp';
+        }
+        function updateGame(userChoice) {
+          const compChoice = getCompChoice();
+          const winner = determineWinner(userChoice, compChoice);
+          let message = `You chose ${emojiMap[userChoice]} | Computer chose ${emojiMap[compChoice]}. `;
+          if (winner === 'user') { userScore++; message += '🎉 You win!'; }
+          else if (winner === 'comp') { compScore++; message += '😢 Computer wins!'; }
+          else { ties++; message += "🤝 It's a tie!"; }
+          userScoreSpan.innerText = userScore;
+          compScoreSpan.innerText = compScore;
+          tiesSpan.innerText = ties;
+          resultText.innerText = message;
+        }
+        document.getElementById('rpsRock').onclick = () => updateGame('rock');
+        document.getElementById('rpsPaper').onclick = () => updateGame('paper');
+        document.getElementById('rpsScissors').onclick = () => updateGame('scissors');
+        document.getElementById('resetRPS').onclick = () => {
+          userScore = compScore = ties = 0;
+          userScoreSpan.innerText = compScoreSpan.innerText = tiesSpan.innerText = 0;
+          resultText.innerText = "Game reset! Make your move.";
+        };
+      }
+
+      // FULLY RANDOMIZED QUIZ - No repeats within session, fresh random set on completion/restart
+      if (document.getElementById('quizQuestion')) {
+        // Extensive question bank covering multiple subjects
+        const MASTER_QUESTION_BANK = [
+          { subject: "Science", question: "What is the hardest natural substance?", options: ["Iron", "Diamond", "Gold", "Platinum"], correct: 1 },
+          { subject: "Science", question: "Which planet is known as the Red Planet?", options: ["Mars", "Jupiter", "Venus", "Saturn"], correct: 0 },
+          { subject: "Science", question: "What gas do plants absorb from the air?", options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"], correct: 2 },
+          { subject: "Science", question: "What is the boiling point of water at sea level?", options: ["90°C", "100°C", "110°C", "120°C"], correct: 1 },
+          { subject: "Science", question: "Which organ pumps blood through the human body?", options: ["Brain", "Liver", "Heart", "Kidney"], correct: 2 },
+          { subject: "History", question: "Who painted the Mona Lisa?", options: ["Van Gogh", "Picasso", "Da Vinci", "Rembrandt"], correct: 2 },
+          { subject: "History", question: "Which ancient wonder was located at Alexandria?", options: ["Colossus", "Pyramids", "Lighthouse", "Hanging Gardens"], correct: 2 },
+          { subject: "History", question: "Who was the first person to step on the moon?", options: ["Buzz Aldrin", "Neil Armstrong", "Yuri Gagarin", "Michael Collins"], correct: 1 },
+          { subject: "History", question: "Which year did World War II end?", options: ["1943", "1944", "1945", "1946"], correct: 2 },
+          { subject: "History", question: "Who wrote 'Romeo and Juliet'?", options: ["Charles Dickens", "Jane Austen", "William Shakespeare", "Mark Twain"], correct: 2 },
+          { subject: "Technology", question: "What does CPU stand for?", options: ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Core Processing Unit"], correct: 0 },
+          { subject: "Technology", question: "Who founded Microsoft?", options: ["Steve Jobs", "Bill Gates", "Mark Zuckerberg", "Elon Musk"], correct: 1 },
+          { subject: "Technology", question: "What does HTML stand for?", options: ["Hyper Text Markup Language", "High Tech Modern Link", "Hyper Transfer Markup", "Home Tool Markup"], correct: 0 },
+          { subject: "Technology", question: "What does 'Wi-Fi' stand for?", options: ["Wireless Fidelity", "Wireless Fiber", "Wide Fidelity", "Wireless Frequency"], correct: 0 },
+          { subject: "Technology", question: "Which company created the iPhone?", options: ["Samsung", "Google", "Apple", "Microsoft"], correct: 2 },
+          { subject: "Pop Culture", question: "Who played Iron Man in the MCU?", options: ["Chris Evans", "Robert Downey Jr.", "Chris Hemsworth", "Scarlett Johansson"], correct: 1 },
+          { subject: "Pop Culture", question: "Which band sang 'Bohemian Rhapsody'?", options: ["The Beatles", "Queen", "Led Zeppelin", "Pink Floyd"], correct: 1 },
+          { subject: "Pop Culture", question: "What is the name of Harry Potter's owl?", options: ["Hedwig", "Errol", "Pigwidgeon", "Hermes"], correct: 0 },
+          { subject: "Pop Culture", question: "Who is the protagonist in 'The Matrix'?", options: ["Morpheus", "Trinity", "Neo", "Agent Smith"], correct: 2 },
+          { subject: "Geography", question: "Longest river in the world?", options: ["Amazon", "Nile", "Yangtze", "Mississippi"], correct: 1 },
+          { subject: "Geography", question: "Country with the most natural lakes?", options: ["USA", "Russia", "Canada", "Brazil"], correct: 2 },
+          { subject: "Geography", question: "What is the capital of Japan?", options: ["Seoul", "Beijing", "Tokyo", "Bangkok"], correct: 2 },
+          { subject: "Geography", question: "Which desert is the largest non-polar desert?", options: ["Gobi", "Sahara", "Kalahari", "Arabian"], correct: 1 },
+          { subject: "Mathematics", question: "What is the square root of 144?", options: ["10", "11", "12", "13"], correct: 2 },
+          { subject: "Mathematics", question: "What is 15 x 7?", options: ["95", "105", "115", "125"], correct: 1 },
+          { subject: "Mathematics", question: "What is the value of Pi (π) to two decimals?", options: ["3.12", "3.14", "3.16", "3.18"], correct: 1 },
+          { subject: "Mathematics", question: "If a triangle has angles 45° and 45°, what is the third angle?", options: ["45°", "60°", "90°", "100°"], correct: 2 },
+          { subject: "Animals", question: "What is the fastest land animal?", options: ["Lion", "Cheetah", "Leopard", "Tiger"], correct: 1 },
+          { subject: "Animals", question: "Which animal is known as the 'Ship of the Desert'?", options: ["Horse", "Camel", "Elephant", "Giraffe"], correct: 1 }
+        ];
+
+        let currentQuestions = [];     // Holds the 8 randomly selected questions for this session
+        let currentQIndex = 0;
+        let score = 0;
+        let quizCompleted = false;
+        let waitingForNext = false;
+        let usedQuestionIndices = new Set(); // Track indices used in current session to prevent repeats
+
+        const questionEl = document.getElementById('quizQuestion');
+        const subjectBadge = document.getElementById('quizSubject');
+        const optionsContainer = document.getElementById('quizOptions');
+        const scoreEl = document.getElementById('quizScore');
+        const nextBtn = document.getElementById('quizNextBtn');
+        const restartBtn = document.getElementById('quizRestartBtn');
+        const feedbackDiv = document.getElementById('quizFeedback');
+
+        function shuffleArray(arr) {
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+          }
+          return arr;
+        }
+
+        // Get random unique questions from master bank (no repeats within the quiz set)
+        function getUniqueRandomQuestions(count) {
+          // Create a shuffled copy of the master bank indices
+          const shuffledIndices = shuffleArray([...Array(MASTER_QUESTION_BANK.length).keys()]);
+          const selectedIndices = shuffledIndices.slice(0, count);
+          const selectedQuestions = selectedIndices.map(idx => ({ ...MASTER_QUESTION_BANK[idx], originalIndex: idx }));
+          return selectedQuestions;
+        }
+
+        function initRandomQuiz() {
+          // Select 8 random UNIQUE questions from the master bank
+          currentQuestions = getUniqueRandomQuestions(8);
+          currentQIndex = 0;
+          score = 0;
+          quizCompleted = false;
+          waitingForNext = false;
+          usedQuestionIndices.clear();
+          currentQuestions.forEach(q => usedQuestionIndices.add(q.originalIndex));
+          scoreEl.innerText = `0/${currentQuestions.length}`;
+          loadQuestion();
+        }
+
+        function loadQuestion() {
+          if (currentQIndex >= currentQuestions.length) {
+            quizCompleted = true;
+            questionEl.innerText = "🎉 Quiz Completed! 🎉";
+            if (subjectBadge) subjectBadge.innerText = "Final Score";
+            optionsContainer.innerHTML = `<p style="text-align:center; padding:1rem;">You scored ${score} out of ${currentQuestions.length}!<br>🌟 Great job! Click 'New Random Quiz' for a completely fresh set of questions.</p>`;
+            nextBtn.style.display = 'none';
+            restartBtn.style.display = 'inline-block';
+            if (feedbackDiv) feedbackDiv.innerHTML = '';
+            return;
+          }
+          
+          const q = currentQuestions[currentQIndex];
+          questionEl.innerText = `${currentQIndex + 1}. ${q.question}`;
+          if (subjectBadge) subjectBadge.innerText = `📚 ${q.subject}`;
+          optionsContainer.innerHTML = '';
+          q.options.forEach((opt, idx) => {
+            const optDiv = document.createElement('div');
+            optDiv.className = 'quiz-option';
+            optDiv.innerHTML = `<span>${String.fromCharCode(65+idx)}. ${opt}</span>`;
+            optDiv.addEventListener('click', () => checkAnswer(idx));
+            optionsContainer.appendChild(optDiv);
+          });
+          if (feedbackDiv) {
+            feedbackDiv.innerHTML = '';
+            feedbackDiv.className = 'quiz-feedback';
+          }
+          nextBtn.style.display = 'inline-block';
+          restartBtn.style.display = 'none';
+          nextBtn.disabled = false;
+          waitingForNext = false;
+        }
+
+        function checkAnswer(selectedIdx) {
+          if (quizCompleted || waitingForNext) return;
+          const isCorrect = (selectedIdx === currentQuestions[currentQIndex].correct);
+          if (isCorrect) {
+            score++;
+            if (feedbackDiv) {
+              feedbackDiv.innerHTML = '<span style="color:#2ecc71;">✅ Correct! Well done!</span>';
+              feedbackDiv.className = 'quiz-feedback correct-feedback';
+            }
+          } else {
+            const correctAns = String.fromCharCode(65 + currentQuestions[currentQIndex].correct);
+            const correctText = currentQuestions[currentQIndex].options[currentQuestions[currentQIndex].correct];
+            if (feedbackDiv) {
+              feedbackDiv.innerHTML = `<span style="color:#e74c3c;">❌ Wrong! The correct answer is ${correctAns}. ${correctText}</span>`;
+              feedbackDiv.className = 'quiz-feedback wrong-feedback';
+            }
+          }
+          scoreEl.innerText = `${score}/${currentQuestions.length}`;
+          // Disable further clicks on options
+          const allOpts = document.querySelectorAll('.quiz-option');
+          allOpts.forEach(opt => opt.style.pointerEvents = 'none');
+          waitingForNext = true;
+          nextBtn.disabled = false;
+        }
+
+        function nextQuestion() {
+          if (quizCompleted) return;
+          if (!waitingForNext) return;
+          currentQIndex++;
+          loadQuestion();
+          waitingForNext = false;
+        }
+
+        function restartQuiz() {
+          // Generate a completely NEW random set of questions (different from previous)
+          initRandomQuiz();
+        }
+
+        // Remove existing listeners and add fresh ones
+        const newNextBtn = nextBtn.cloneNode(true);
+        const newRestartBtn = restartBtn.cloneNode(true);
+        nextBtn.parentNode.replaceChild(newNextBtn, nextBtn);
+        restartBtn.parentNode.replaceChild(newRestartBtn, restartBtn);
+        
+        newNextBtn.addEventListener('click', nextQuestion);
+        newRestartBtn.addEventListener('click', restartQuiz);
+        
+        // Store updated references
+        window.quizNextBtn = newNextBtn;
+        window.quizRestartBtn = newRestartBtn;
+        
+        initRandomQuiz();
+      }
+
+      // Typing Speed Tester
+      if (document.getElementById('typingSample')) {
+        const testQuotes = [
+          "The quick brown fox jumps over the lazy dog.",
+          "Coding is the language of the future and every girl should learn it.",
+          "Keep your face always toward the sunshine and shadows will fall behind you.",
+          "Simplicity is the soul of efficiency.",
+          "Dream big and dare to fail."
+        ];
+        let currentQuote = "", startTime = null, testActive = false;
+        const samplePara = document.getElementById('typingSample');
+        const userInput = document.getElementById('typingInput');
+        const wpmSpan = document.getElementById('wpmResult');
+        const accuracySpan = document.getElementById('accuracyResult');
+        const statusMsg = document.getElementById('typingStatus');
+
+        function loadNewQuote() {
+          currentQuote = testQuotes[Math.floor(Math.random() * testQuotes.length)];
+          samplePara.innerText = currentQuote;
+          userInput.value = "";
+          wpmSpan.innerText = "0";
+          accuracySpan.innerText = "0%";
+          statusMsg.innerText = "⏳ Start typing above to begin test...";
+          testActive = false;
+          startTime = null;
+        }
+
+        function calculateStats() {
+          if (!testActive && userInput.value.trim().length > 0 && !startTime) {
+            startTime = new Date();
+            testActive = true;
+            statusMsg.innerText = "⌨️ Typing in progress...";
+          }
+          const typed = userInput.value;
+          if (startTime && typed.length > 0) {
+            const elapsedMinutes = (new Date() - startTime) / 60000;
+            const wordsTyped = typed.trim().split(/\s+/).length;
+            let wpm = Math.round(wordsTyped / elapsedMinutes);
+            if (wpm > 200) wpm = 200;
+            if (isNaN(wpm)) wpm = 0;
+            let correctChars = 0;
+            const maxLen = Math.min(typed.length, currentQuote.length);
+            for (let i = 0; i < maxLen; i++) {
+              if (typed[i] === currentQuote[i]) correctChars++;
+            }
+            const accuracy = Math.round((correctChars / currentQuote.length) * 100);
+            wpmSpan.innerText = wpm;
+            accuracySpan.innerText = accuracy + "%";
+            if (typed === currentQuote) {
+              statusMsg.innerText = "✅ Complete! Perfect match! Click reset to try another.";
+              testActive = false;
+            }
+          }
+        }
+
+        userInput.addEventListener('input', calculateStats);
+        document.getElementById('resetTyping').onclick = () => {
+          loadNewQuote();
+          testActive = false;
+          startTime = null;
+          userInput.value = "";
+          wpmSpan.innerText = "0";
+          accuracySpan.innerText = "0%";
+          statusMsg.innerText = "🔄 New quote loaded. Start typing to begin.";
+        };
+        loadNewQuote();
+      }
+    }
+
+    function getRpsHTML() {
+      return `
+        <div class="demo-widget">
+          <div class="demo-title">🎮 Rock Paper Scissors — vs Computer</div>
+          <div class="scoreboard">
+            <span>🧑 You: <strong id="userScore">0</strong></span>
+            <span>🤖 Computer: <strong id="compScore">0</strong></span>
+            <span>🤝 Ties: <strong id="tiesCount">0</strong></span>
+          </div>
+          <div class="rps-choices">
+            <button class="rps-btn" id="rpsRock">✊</button>
+            <button class="rps-btn" id="rpsPaper">✋</button>
+            <button class="rps-btn" id="rpsScissors">✌️</button>
+          </div>
+          <div class="rps-result-area">
+            <p id="rpsResult">Click a button to start!</p>
+            <button id="resetRPS" class="small-btn" style="margin-top: 12px;">⟳ Reset Score</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function getQuizHTML() {
+      return `
+        <div class="demo-widget">
+          <div class="demo-title">🎲 Randomizer Quiz — All Subjects (No repeats, fresh sets!)</div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.8rem;">
+            <span><strong id="quizSubject" style="color:#7bc5ff;">Random</strong></span>
+            <span>Score: <strong id="quizScore">0/0</strong></span>
+          </div>
+          <h3 id="quizQuestion" style="font-size: 1.2rem; margin-bottom: 1rem;">Loading random questions...</h3>
+          <div id="quizOptions"></div>
+          <div id="quizFeedback" class="quiz-feedback"></div>
+          <div style="display: flex; gap: 0.8rem; margin-top: 1.2rem; justify-content: center;">
+            <button id="quizNextBtn" class="small-btn">Next Question →</button>
+            <button id="quizRestartBtn" class="small-btn" style="background:#2d4b74;">🎲 New Random Quiz</button>
+          </div>
+          <p style="font-size:0.75rem; text-align:center; margin-top:1rem;">✨ Each quiz picks 8 random UNIQUE questions from 30+ topics! Every restart gives a completely new set — no repeats within a quiz session.</p>
+        </div>
+      `;
+    }
+
+    function getTypingHTML() {
+      return `
+        <div class="demo-widget">
+          <div class="demo-title">⌨️ Typing Speed Test (WPM)</div>
+          <div class="quote-text" id="typingSample">Click reset to start a fresh quote</div>
+          <textarea id="typingInput" class="typing-input" rows="3" placeholder="Start typing the exact text above..."></textarea>
+          <div class="stats">
+            <span>⚡ Speed: <strong id="wpmResult">0</strong> WPM</span>
+            <span>🎯 Accuracy: <strong id="accuracyResult">0%</strong></span>
+          </div>
+          <p id="typingStatus" style="font-size:0.85rem; margin-top:8px;">📝 Type the quote exactly to finish.</p>
+          <button id="resetTyping" class="small-btn" style="margin-top: 12px;">🔄 New Quote / Reset</button>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('[data-demo]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.getAttribute('data-demo');
+        if (type === 'rpsDemo') openModal('🎮 Rock Paper Scissors', getRpsHTML());
+        else if (type === 'quizDemo') openModal('🎲 Randomizer Quiz — All Subjects', getQuizHTML());
+        else if (type === 'typingDemo') openModal('⚡ Typing Speed Tester', getTypingHTML());
+      });
+    });
+
+    closeBtn.onclick = closeModal;
+    modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+  </script>
+</body>
+</html>
